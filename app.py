@@ -918,6 +918,8 @@ if __name__ == '__main__':
     from mcp_server import app as mcp_app
     import threading
 
+import utils.transport
+import utils.session
     def run_mcp_server():
         mcp_app.run(host='0.0.0.0', port=5001)
 
@@ -927,7 +929,7 @@ if __name__ == '__main__':
     mcp_thread.start()
 
     print("Starting PharmOpera Admin server...")
-    socketio.run(app, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False, allow_unsafe_werkzeug=False)
+    socketio.run(app, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False, allow_unsafe_werkzeug=True)
 
 # Export for Vercel
 handler = app
